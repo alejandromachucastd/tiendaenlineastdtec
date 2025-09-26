@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STD TEC - Tecnología y Servicios</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span>STD STORE</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#tienda" class="nav-link">Tienda</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    <li><a href="https://alejandromachucastd.github.io/stdtec/" class="nav-link">Pagina Web</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleQuoteModal()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>STD TEC</h1>
+                <p>Tienda en Linea, lo mejor en calidad y tecnologia para tu uso o tu negocio</p>
+                <div class="hero-buttons">
+                    <a href="#tienda" class="btn-primary">Ver Productos</a>
+                    <a href="#servicios" class="btn-secondary">Nuestros Servicios</a>
+                    <button class="btn-catalog" onclick="generateCatalogPDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        Descargar Catálogo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section id="tienda" class="store-section">
+        <div class="container">
+            <h2>Nuestra Tienda</h2>
+            
+            <!-- Store Notice -->
+            <div class="store-notice">
+                <i class="fas fa-info-circle"></i>
+                <p>Estamos trabajando en la implementación de la tienda en línea. Por el momento las cotizaciones, facturas y envíos se realizan a través de WhatsApp o correo electrónico. Ofrecemos seguimiento en tiempo real.</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="Computadoras">Computadoras</button>
+                <button class="filter-btn" data-category="Impresoras">Impresoras</button>
+                <button class="filter-btn" data-category="Audio y Video">Audio y Video</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="services-grid" id="servicesGrid">
+                <!-- Services will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+52 427 371 9797</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>cyberstdtec@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Ubicación</h3>
+                            <p>Calle Ignacio Allende 12, Centro<br>76800 San Juan del Río, Qro.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <h3>Encuéntranos</h3>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3736.8!2d-99.996!3d20.388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d35b5e5e5e5e5e%3A0x5e5e5e5e5e5e5e5e!2sCalle%20Ignacio%20Allende%2012%2C%20Centro%2C%2076800%20San%20Juan%20del%20R%C3%ADo%2C%20Qro.!5e0!3m2!1ses!2smx!4v1234567890123!5m2!1ses!2smx"
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="map-actions">
+                        <a href="https://maps.google.com/?q=Calle+Ignacio+Allende+12,+Centro,+76800+San+Juan+del+Río,+Qro." 
+                           target="_blank" 
+                           class="btn-map">
+                            <i class="fas fa-directions"></i>
+                            Cómo llegar
+                        </a>
+                        <a href="https://wa.me/524273719797?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20sus%20productos" 
+                           target="_blank" 
+                           class="btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            Contactar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalProductName">Producto</h3>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <div class="main-image-container">
+                        <img id="modalMainImage" src="" alt="Producto">
+                        <div class="image-nav" id="imageNav">
+                            <button class="nav-btn prev" onclick="changeModalImage(-1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="nav-btn next" onclick="changeModalImage(1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-container" id="modalThumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <div class="product-type" id="modalProductType">Tipo</div>
+                    <div class="product-price" id="modalProductPrice">$0</div>
+                    <div class="product-description" id="modalProductDescription">Descripción</div>
+                    <button class="btn-add-quote" onclick="addToQuote()">
+                        <i class="fas fa-plus"></i>
+                        Agregar a Cotización
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content quote-modal-content">
+            <div class="modal-header">
+                <h3>Cotización</h3>
+                <span class="close" onclick="toggleQuoteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="quote-table-container">
+                    <table class="quote-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unitario</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quoteTableBody">
+                            <!-- Quote items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="quote-total">
+                    <h3>Total: $<span id="quoteTotal">0</span></h3>
+                </div>
+                <div class="quote-actions">
+                    <button class="btn-clear-quote" onclick="clearQuote()">
+                        <i class="fas fa-trash"></i>
+                        Limpiar Cotización
+                    </button>
+                    <button class="btn-generate-pdf" onclick="showClientForm()">
+                        <i class="fas fa-file-pdf"></i>
+                        Generar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Form Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Datos del Cliente</h3>
+                <span class="close" onclick="closeClientModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="clientForm" class="client-form">
+                    <div class="form-group">
+                        <label for="clientName">Nombre Completo:</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Teléfono:</label>
+                        <input type="tel" id="clientPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Correo Electrónico:</label>
+                        <input type="email" id="clientEmail" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" onclick="closeClientModal()" class="btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn-primary">Generar PDF</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>STD STORE</h3>
+                    <p>Tienda en línea, lo mejor en calidad y tecnología para tu uso o tu negocio</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#tienda">Tienda</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100090599914884" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/cyberstdtec/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/524273719797" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 STD STORE. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/pdf.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
